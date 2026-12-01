@@ -8,7 +8,7 @@ older magic add-ons onto the mod Thaumaturge. Format of this folder: `../README.
 | `castle-lib` | `castlelib` | 0.2.0 | https://github.com/k1ngofpentacles/castle-lib |
 | `aspect-interpreter` | `aspect_interpreter` | 1.11.2 | https://github.com/k1ngofpentacles/aspect-interpreter |
 | `forbidden-magic-thaumaturge` | `forbiddenmagic` | 0.2.12 | https://github.com/k1ngofpentacles/forbidden-magic-thaumaturge |
-| `thaumic-concilium` | `thaumicconcilium` | 0.33.1 | https://github.com/k1ngofpentacles/thaumic-concilium |
+| `thaumic-concilium` | `thaumicconcilium` | 0.33.2 | https://github.com/k1ngofpentacles/thaumic-concilium |
 | `thaumic-horizons` | `thaumichorizons` | 0.12.4 | https://github.com/k1ngofpentacles/thaumic-horizons |
 | `gadomancy` | `gadomancy` | 0.17.3 | https://github.com/k1ngofpentacles/gadomancy |
 | `thaumic-bases` | `thaumicbases` | 0.15.2 | https://github.com/k1ngofpentacles/thaumic-bases |
@@ -45,11 +45,12 @@ checked.
 ## Last full run
 
 2026-12-01, from a clean copy of this repository, every module as its release jar in `modsDir`, against the versions
-above and in the manifest: 36 jars loaded, datapack check 0 errors and 11 warnings (guarded references), all 1,156
-GameTests passed, none flaky, `RESULT: PASS`. About a quarter of an hour on a warm Gradle cache. An earlier run the
-same day had three tests fail in the full run and pass alone (reported FLAKY): `bolts_hit_only_their_kind`,
-`gear_weakness_three_strikes_three_of_four`, `nightmare_plane_shift_carries_the_horse_and_any_rider`. Expect those
-to flicker.
+above and in the manifest: 36 jars loaded, datapack check 0 errors and 11 warnings (guarded references), 1,156
+GameTests, `RESULT: PASS`. One test failed in the full run and passed when run again alone (reported FLAKY):
+`subject_damage_follows_the_original_formula`. Earlier runs the same day flickered on
+`bolts_hit_only_their_kind`, `gear_weakness_three_strikes_three_of_four` and
+`nightmare_plane_shift_carries_the_horse_and_any_rider` instead, and two runs had none. About a quarter of an hour on
+a warm Gradle cache.
 
 ## Left out
 
