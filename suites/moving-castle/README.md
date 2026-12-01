@@ -8,10 +8,10 @@ older magic add-ons onto the mod Thaumaturge. Format of this folder: `../README.
 | `castle-lib` | `castlelib` | 0.2.0 | https://github.com/k1ngofpentacles/castle-lib |
 | `aspect-interpreter` | `aspect_interpreter` | 1.11.2 | https://github.com/k1ngofpentacles/aspect-interpreter |
 | `forbidden-magic-thaumaturge` | `forbiddenmagic` | 0.2.12 | https://github.com/k1ngofpentacles/forbidden-magic-thaumaturge |
-| `thaumic-concilium` | `thaumicconcilium` | 0.33.0 | https://github.com/k1ngofpentacles/thaumic-concilium |
+| `thaumic-concilium` | `thaumicconcilium` | 0.33.1 | https://github.com/k1ngofpentacles/thaumic-concilium |
 | `thaumic-horizons` | `thaumichorizons` | 0.12.4 | https://github.com/k1ngofpentacles/thaumic-horizons |
 | `gadomancy` | `gadomancy` | 0.17.3 | https://github.com/k1ngofpentacles/gadomancy |
-| `thaumic-bases` | `thaumicbases` | 0.15.0 | https://github.com/k1ngofpentacles/thaumic-bases |
+| `thaumic-bases` | `thaumicbases` | 0.15.2 | https://github.com/k1ngofpentacles/thaumic-bases |
 
 The tests call the mods' classes directly, so they belong to exactly these versions: with a newer or older module jar
 some classes may not compile, and the runner then names them. Some of these versions are GitHub pre-releases.
@@ -26,7 +26,7 @@ in the manifest, each under its own licence; none of those mods is covered by th
 
 ## Size
 
-132 test classes, about 58,000 lines, 1,151 GameTests (1,146 test methods; a few run in more than one variant), plus
+133 test classes, about 58,000 lines, 1,156 GameTests (1,151 test methods; a few run in more than one variant), plus
 the static datapack check over all seven mods. Test classes are named after the project's work steps
 (`Phase5bMinigameTests`, `BasesB4Tests`, `GadomancyG2Tests`), not after features; the test method names say what is
 checked.
@@ -45,7 +45,7 @@ checked.
 ## Last full run
 
 2026-12-01, from a clean copy of this repository, every module as its release jar in `modsDir`, against the versions
-above and in the manifest: 36 jars loaded, datapack check 0 errors and 11 warnings (guarded references), all 1,151
+above and in the manifest: 36 jars loaded, datapack check 0 errors and 11 warnings (guarded references), all 1,156
 GameTests passed, none flaky, `RESULT: PASS`. About a quarter of an hour on a warm Gradle cache. An earlier run the
 same day had three tests fail in the full run and pass alone (reported FLAKY): `bolts_hit_only_their_kind`,
 `gear_weakness_three_strikes_three_of_four`, `nightmare_plane_shift_carries_the_horse_and_any_rider`. Expect those

@@ -41,7 +41,7 @@ Other tools that run with no other mods (each prints its own usage with `--help`
 
 ## Level 2: the real suite (needs the mods)
 
-`suites/moving-castle` holds 1,151 GameTests for seven mods. Its `suite.json` lists the seven modules with the
+`suites/moving-castle` holds 1,156 GameTests for seven mods. Its `suite.json` lists the seven modules with the
 version the tests were written for and their release pages, and the 27 third-party mods the last full run loaded,
 with version, file name, licence and download page.
 
