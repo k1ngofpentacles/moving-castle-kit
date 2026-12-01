@@ -1,0 +1,13 @@
+{
+  "values": {
+    "thaumaturge:machina": {
+      "type": "gadomancy:potion",
+      "range": 3.0,
+      "interval": 2,
+      "effect": "minecraft:glowing",
+      "amplifier": 0,
+      "add": 40,
+      "cap": 200
+    }
+  }
+}

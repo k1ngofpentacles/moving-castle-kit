@@ -1,0 +1,22 @@
+pluginManagement {
+    repositories {
+        maven {
+            // RetroFuturaGradle
+            name = 'GTNH Maven'
+            url = 'https://nexus.gtnewhorizons.com/repository/public/'
+            mavenContent {
+                includeGroupByRegex(/com\.gtnewhorizons\..+/)
+                includeGroup 'com.gtnewhorizons'
+            }
+        }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+plugins {
+    // Provisions the Java 8 toolchain (Eclipse Adoptium) that Minecraft 1.7.10 compiles and runs with.
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
+}
+
+rootProject.name = 'reference-harness'

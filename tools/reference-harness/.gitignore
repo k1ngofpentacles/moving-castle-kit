@@ -1,0 +1,10 @@
+# Build output, the game directory and every jar except the wrapper's. Reference screenshots show other people's mods:
+# local comparison material only, never committed.
+run/
+build/
+.gradle/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.png
+*.gif
+*_frames/

@@ -1,0 +1,16 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "packtest"
+version = "1.0.0"
+displayName = "Pack Test"
+description = '''Headless checks for your own mods. Development only.'''
+
+[[dependencies.packtest]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"

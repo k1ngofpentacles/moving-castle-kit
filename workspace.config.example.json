@@ -1,0 +1,81 @@
+{
+  "_comment": "Copy to workspace.config.json and edit. JSON has no comments, so every _comment_* key is documentation and is ignored. Relative paths are relative to the kit folder. Environment variables like %USERPROFILE% and %APPDATA% are expanded.",
+
+  "_comment_gameInstanceDir": "The Minecraft instance you test in (the folder that holds mods, logs, saves). Leave empty if you have none yet.",
+  "gameInstanceDir": "",
+
+  "_comment_modsDir": "Where finished jars are installed and where reference jars are copied from. Empty means <gameInstanceDir>/mods.",
+  "modsDir": "",
+
+  "_comment_archiveDir": "Old jars the deploy step moves out of the game's mods folder, for rollback. Keep it outside every repo.",
+  "archiveDir": "%USERPROFILE%/mc-archive",
+
+  "_comment_runDirs": "Working folders for the headless and client test runs (one per harness). Created if missing. Keep them outside the kit so the test worlds are never committed.",
+  "runDirs": {
+    "packTest": "%USERPROFILE%/mc-runs/packtest",
+    "renderHarness": "%USERPROFILE%/mc-runs/render",
+    "referenceHarness": "%USERPROFILE%/mc-runs/reference"
+  },
+
+  "_comment_folders": "Workspace folders the setup script creates under the kit folder.",
+  "folders": ["mods", "reference/jars", "reference/src", "reference/unpacked", "docs"],
+
+  "_comment_referenceJarsDir": "Jars to decompile (searched recursively). decompile.ps1 reads this.",
+  "referenceJarsDir": "reference/jars",
+  "referenceSrcDir": "reference/src",
+  "referenceUnpackedDir": "reference/unpacked",
+
+  "_comment_vineflowerVersion": "Vineflower release downloaded at run time from its official GitHub release; never shipped in the kit.",
+  "vineflowerVersion": "1.10.1",
+
+  "_comment_packTest": "The headless GameTest runner (tools/pack-test). modules: folders under mods/ to test (their newest build/libs jar loads); empty = every folder with a built jar. extraMods: mod ids to always load from modsDir, with their dependencies. skipMods: mod ids never loaded (client-only mods that something lists as a dependency). namespaces: mod ids whose datapack files and registered items and blocks are checked; empty = the tested mods. With modsDir empty only your own jars load. modulesDir: where the module folders are (default mods). suite: a test suite folder (suites/README.md), e.g. suites/moving-castle; it then names the modules and replaces the sample tests; empty = the sample tests.",
+  "packTest": {
+    "modules": ["example-mod"],
+    "extraMods": [],
+    "skipMods": [],
+    "namespaces": [],
+    "modulesDir": "mods",
+    "suite": ""
+  },
+
+  "_comment_renderHarness": "The render harness (tools/render-harness). reportMods: mod ids whose ERROR lines are printed after a run; empty = the mods under test (packTest.modules).",
+  "renderHarness": {
+    "reportMods": []
+  },
+
+  "_comment_qaQuests": "The QA quest generator (tools/qa-quests). specsDir: the QA specs (*.json). chaptersDir: where the FTB Quests chapters qa_<id>.snbt go; empty = <gameInstanceDir>/config/ftbquests/quests/chapters. datapackDir: a folder that receives the generated datapack folder qa_staging (copy it into saves/<world>/datapacks); empty = <gameInstanceDir>/qa-staging. resultsFile: the GameTest results.json to print PASS/FAIL from; empty = the packTest run dir's. screenshotsDir: the render harness shots; empty = <renderHarness run dir>/screenshots. With gameInstanceDir empty, gen.py needs --out DIR (or --dry-run).",
+  "qaQuests": {
+    "specsDir": "tools/qa-quests/specs",
+    "chaptersDir": "",
+    "datapackDir": "",
+    "resultsFile": "",
+    "screenshotsDir": ""
+  },
+
+  "_comment_referenceHarness": "The reference harness (tools/reference-harness): a 1.7.10 client running original mods you supply. jarsDir: where the original jars are (searched by file-name prefix, not recursively). load: file-name prefixes always loaded (empty = vanilla Forge 1.7.10 plus the harness). mavenMods: optional Maven coordinates fetched at run time, e.g. an accessory-slot mod; mavenRepos: extra repository URLs for them (the GTNH Maven is always on). --with PREFIX on the command line adds one more jar.",
+  "referenceHarness": {
+    "jarsDir": "reference/jars/legacy-1.7.10",
+    "load": [],
+    "mavenMods": [],
+    "mavenRepos": []
+  },
+
+  "_comment_assetAudit": "The asset audit (tools/asset-audit). sources: reference art to compare your textures, sounds and models against, each {path (folder of an unpacked jar, or a jar), licence (free|restricted|unknown), credit}. A written permission from an author is a free source with its credit line. Every jar in modsDir is indexed too, as restricted, unless freeMods names it (a file-name substring, or {match, credit}); skipJars are file-name prefixes of your own jars to leave out. The vanilla client jar is found in the Gradle cache (vanillaJar overrides). privatePaths: regular expressions of repo paths that clean_history.py strips from the clean clone (default none), e.g. [\"(^|/)notes/\"].",
+  "assetAudit": {
+    "sources": [],
+    "freeMods": [],
+    "skipJars": [],
+    "vanillaJar": "",
+    "privatePaths": []
+  },
+
+  "_comment_artStyle": "The 16x16 sprite style tools (tools/art-style). profile: written by build_profile.py, read by lint.py. baseline: sprites that predate the lint. reference: default folder or jar for sheet.py --ref.",
+  "artStyle": {
+    "profile": "tools/art-style/profile.json",
+    "baseline": "tools/art-style/baseline.json",
+    "reference": ""
+  },
+
+  "_comment_modsToInit": "Mod project folders under mods/ that get a git repository when they lack one (empty list: all of them).",
+  "modsToInit": []
+}

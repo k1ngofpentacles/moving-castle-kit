@@ -1,0 +1,7 @@
+{"scenes": [
+  {"name": "example_sword", "camera": "first", "wait": 20,
+   "player": {"yaw": 0, "pitch": 15, "mainhand": "minecraft:diamond_sword"}},
+  {"name": "example_furnace", "camera": "first", "wait": 20,
+   "player": {"yaw": 0, "pitch": 30},
+   "commands": ["/setblock 0 4 3 minecraft:furnace 2"]}
+]}

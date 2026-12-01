@@ -1,0 +1,73 @@
+// Reference harness: a Forge 1.7.10 client that loads the ORIGINAL release jars you supply and screenshots scripted
+// scenes, as reference shots for a port. Not a mod for publishing.
+// The original jars are obfuscated release jars, so the harness runs in RetroFuturaGradle's obfuscated client
+// (runObfClient): the harness mod is reobfuscated to SRG names and everything loads as it would in a real 1.7.10 install.
+// run.py copies your jars into <run dir>/mods (never committed); prepareObfModsFolder adds the optional Maven mods and
+// that folder's jars to <run dir>/obfuscated/mods, the game directory of the obfuscated client.
+plugins {
+    id 'java-library'
+    id 'com.gtnewhorizons.retrofuturagradle' version '1.4.9'
+}
+
+version = '1.0.0'
+group = 'com.example.referenceharness'
+base { archivesName = 'referenceharness' }
+
+// run.py passes the run dir (it holds the game directory, the mods folder and Gradle's build output).
+def runDir = (project.findProperty('harness.rundir') ?: 'run').toString()
+if (project.findProperty('harness.builddir')) {
+    layout.buildDirectory = project.file(project.findProperty('harness.builddir').toString())
+}
+// Comma-separated Maven coordinates and repository URLs from workspace.config.json (referenceHarness section).
+def listProp = { String name ->
+    (project.findProperty(name) ?: '').toString().split(',').collect { it.trim() }.findAll { !it.isEmpty() }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(8)
+        vendor = JvmVendorSpec.ADOPTIUM
+    }
+}
+
+minecraft {
+    mcVersion = '1.7.10'               // Forge 1.7.10-10.13.4.1614, MCP stable 12 (RFG 1.4.9's pins for 1.7.10)
+    mcpMappingChannel = 'stable'
+    mcpMappingVersion = '12'
+    username = 'Harness'
+    userUUID = 'b70cccc5-0bda-3cba-9d08-c54c5a06ffde'   // the offline UUID of "Harness": no Mojang lookup, default skin
+}
+
+repositories {
+    maven {
+        name = 'GTNH Maven'
+        url = 'https://nexus.gtnewhorizons.com/repository/public/'
+    }
+    listProp('harness.mavenRepos').each { u -> maven { url = u } }
+}
+
+configurations {
+    // Release (obfuscated) jars copied into the obfuscated client's mods folder as they are.
+    referenceMods { canBeConsumed = false; transitive = false }
+}
+
+dependencies {
+    // Optional mods fetched at run time (referenceHarness.mavenMods); nothing is compiled against them.
+    listProp('harness.mavenMods').each { c -> referenceMods c }
+}
+
+tasks.named('prepareObfModsFolder', Copy) {
+    // RFG's default is <project>/run/obfuscated/mods; keep the game directory in the run dir instead.
+    destinationDir = project.file(runDir + '/obfuscated/mods')
+    from configurations.referenceMods
+    from fileTree(dir: runDir + '/mods', include: '*.jar')
+}
+
+tasks.named('runObfClient') {
+    workingDir = project.file(runDir + '/obfuscated')
+    // The run task has its own defaults ("Developer", whose UUID RFG looks up at Mojang: a real account's skin).
+    username = 'Harness'
+    userUUID = 'b70cccc5-0bda-3cba-9d08-c54c5a06ffde'
+    extraArgs.addAll('--width', '960', '--height', '540')
+    systemProperty 'harness.script', (project.findProperty('scenes') ?: '')
+}

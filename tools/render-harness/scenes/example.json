@@ -1,0 +1,33 @@
+{
+ "comment": "Sample for the template mod (mods/example-mod): its item in first person, then on an item frame in third person.",
+ "scenes": [
+  {
+   "name": "example_item_first_person",
+   "camera": "first",
+   "wait": 25,
+   "player": {
+    "yaw": 0,
+    "pitch": 15,
+    "mainhand": "examplemod:example_item"
+   },
+   "commands": [
+    "/fill -8 -60 -4 8 -52 12 air"
+   ]
+  },
+  {
+   "name": "example_item_on_frame",
+   "camera": "third_back",
+   "wait": 40,
+   "player": {
+    "yaw": 0,
+    "pitch": 15
+   },
+   "commands": [
+    "/fill -8 -60 -4 8 -52 12 air",
+    "/kill @e[type=minecraft:item_frame]",
+    "/fill 0 -60 4 2 -58 4 minecraft:stone",
+    "/summon minecraft:item_frame 1 -59 3 {Facing:2b,Item:{id:\"examplemod:example_item\",count:1}}"
+   ]
+  }
+ ]
+}

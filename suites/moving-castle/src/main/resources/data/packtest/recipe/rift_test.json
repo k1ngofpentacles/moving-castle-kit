@@ -1,0 +1,6 @@
+{
+  "type": "thaumicconcilium:rift",
+  "catalyst": {"item": "minecraft:stick"},
+  "aspects": [{"aspect": "thaumaturge:aer", "amount": 5}],
+  "result": {"id": "minecraft:diamond", "count": 1}
+}

@@ -1,0 +1,126 @@
+{
+ "comment": "Block-entity animation camera presets (scenes/README.md, section Camera presets). Copy and edit the block id and coordinates; the defaults here are the template: an enchanting table (its book moves) at 0 -60 4.",
+ "scenes": [
+  {
+   "name": "blockanim_close_n",
+   "camera": "first",
+   "wait": 62,
+   "player": {
+    "yaw": 0,
+    "pitch": 36.7
+   },
+   "commands": [
+    "/fill -8 -60 -4 8 -52 12 air",
+    "/setblock 0 -60 4 minecraft:enchanting_table",
+    "/tp @s 0.5 -60 3.0 0 36.7"
+   ],
+   "record": {
+    "start": 10,
+    "frames": 24,
+    "every": 2,
+    "scale": 0.5
+   }
+  },
+  {
+   "name": "blockanim_close_e",
+   "camera": "first",
+   "wait": 62,
+   "player": {
+    "yaw": 90,
+    "pitch": 36.7
+   },
+   "commands": [
+    "/fill -8 -60 -4 8 -52 12 air",
+    "/setblock 0 -60 4 minecraft:enchanting_table",
+    "/tp @s 2.0 -60 4.5 90 36.7"
+   ],
+   "record": {
+    "start": 10,
+    "frames": 24,
+    "every": 2,
+    "scale": 0.5
+   }
+  },
+  {
+   "name": "blockanim_close_s",
+   "camera": "first",
+   "wait": 62,
+   "player": {
+    "yaw": 180,
+    "pitch": 36.7
+   },
+   "commands": [
+    "/fill -8 -60 -4 8 -52 12 air",
+    "/setblock 0 -60 4 minecraft:enchanting_table",
+    "/tp @s 0.5 -60 6.0 180 36.7"
+   ],
+   "record": {
+    "start": 10,
+    "frames": 24,
+    "every": 2,
+    "scale": 0.5
+   }
+  },
+  {
+   "name": "blockanim_close_w",
+   "camera": "first",
+   "wait": 62,
+   "player": {
+    "yaw": -90,
+    "pitch": 36.7
+   },
+   "commands": [
+    "/fill -8 -60 -4 8 -52 12 air",
+    "/setblock 0 -60 4 minecraft:enchanting_table",
+    "/tp @s -1.0 -60 4.5 -90 36.7"
+   ],
+   "record": {
+    "start": 10,
+    "frames": 24,
+    "every": 2,
+    "scale": 0.5
+   }
+  },
+  {
+   "name": "blockanim_above",
+   "camera": "first",
+   "wait": 62,
+   "player": {
+    "yaw": 0,
+    "pitch": 72.2
+   },
+   "commands": [
+    "/fill -8 -60 -4 8 -52 12 air",
+    "/setblock 0 -60 4 minecraft:enchanting_table",
+    "/setblock 0 -59 3 minecraft:barrier",
+    "/tp @s 0.5 -58 3.5 0 72.2"
+   ],
+   "record": {
+    "start": 10,
+    "frames": 24,
+    "every": 2,
+    "scale": 0.5
+   }
+  },
+  {
+   "name": "blockanim_far_n",
+   "camera": "first",
+   "wait": 62,
+   "player": {
+    "yaw": 0,
+    "pitch": 12.6
+   },
+   "commands": [
+    "/fill -8 -60 -4 8 -52 12 air",
+    "/setblock 0 -60 4 minecraft:enchanting_table",
+    "/tp @s 0.5 -60 -0.5 0 12.6"
+   ],
+   "record": {
+    "start": 10,
+    "frames": 24,
+    "every": 2,
+    "scale": 0.5
+   }
+  }
+ ]
+}

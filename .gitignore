@@ -1,0 +1,20 @@
+.ctx-cache/
+__pycache__/
+*.packet.md
+
+# Reference material: only its README is tracked
+reference/*
+!reference/README.md
+**/libs/*.jar
+**/build/
+**/.gradle/
+**/run/
+**/run-*/
+*.log
+build.exit
+workspace.config.local.json
+workspace.config.json
+
+# Your own mods are separate repositories (setup-workspace.ps1 git-inits each); only the template belongs to the kit repo
+/mods/*/
+!/mods/example-mod/

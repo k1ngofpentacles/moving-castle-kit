@@ -1,0 +1,23 @@
+{
+ "docs": {
+  "ledger": "PROJECT_STATE.md",
+  "api": "docs/api-notes.md",
+  "state": "docs/lanes/{}.md",
+  "design": "docs/design/{}.md",
+  "dec": "docs/design/{}-decisions.md",
+  "brief": "docs/briefs/{}.md",
+  "notes": "docs/notes/{}.md",
+  "play": "docs/playbooks/{}.md"
+ },
+ "rules": {
+  "workflow": "docs/WORKFLOW.md",
+  "licences": "docs/LICENCES.md",
+  "root": "CLAUDE.md"
+ },
+ "default_section": {"state": "state"},
+ "source_root": "src",
+ "sources": {},
+ "source_shortcuts": {},
+ "source_ext": ".java",
+ "queue": "docs/queue.json"
+}

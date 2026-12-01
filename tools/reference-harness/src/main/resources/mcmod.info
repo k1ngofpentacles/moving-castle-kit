@@ -1,0 +1,2 @@
+[{"modid": "referenceharness", "name": "Reference Harness", "version": "1.0.0", "mcversion": "1.7.10",
+  "description": "Plays scripted scenes and screenshots them (local reference shots, not for publishing)."}]

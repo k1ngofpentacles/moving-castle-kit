@@ -1,0 +1,47 @@
+// Render harness: a real game client that plays scripted scenes and screenshots them, so models, poses and particles
+// can be checked before anyone plays the build. Not a mod for publishing.
+// <run dir>/mods is filled by run.py (assemble.py --client): your builds + the mods they depend on, client side included.
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.136'
+}
+
+version = '1.0.0'
+group = 'com.example.renderharness'
+base { archivesName = 'renderharness' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// run.py passes the run dir (the client's game directory) and its own build directory.
+def runDir = (project.findProperty('renderharness.rundir') ?: 'run').toString()
+if (project.findProperty('renderharness.builddir')) {
+    layout.buildDirectory = project.file(project.findProperty('renderharness.builddir').toString())
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+            gameDirectory = project.file(runDir)
+            programArguments.addAll('--username', 'Harness', '--width', '960', '--height', '540')
+            systemProperty 'renderharness.scenes', (project.findProperty('scenes') ?: '')
+        }
+    }
+
+    mods {
+        renderharness { sourceSet sourceSets.main }
+    }
+}
+
+dependencies {
+    // Hook classes you add (src/main/java/.../*Hooks.java) compile against the jars run.py puts in <run dir>/mods.
+    // Compile-only: never shipped.
+    compileOnly fileTree(dir: runDir + '/mods', include: '*.jar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
